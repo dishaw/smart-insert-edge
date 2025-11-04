@@ -1,0 +1,28 @@
+# Node
+node_modules/
+npm-debug.log*
+.env
+
+# System
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Archives and builds
+*.zip
+*.tar.gz
+*.rar
+
+# Chrome extension build outputs (if any)
+dist/
+
+# Logs
+logs/
+*.log
