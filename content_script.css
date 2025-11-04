@@ -1,0 +1,24 @@
+/*
+ * 智能填充下拉菜单的样式 (安全版)
+ * 明确设置需要的属性，避免使用 'all: initial' 破坏JS的动态定位。
+ */
+#si-iframe-container {
+  /* --- 定位与层级 --- */
+  position: absolute !important;
+  z-index: 2147483647 !important; /* 使用最大值确保在最顶层 */
+
+  /* --- 外观与背景 --- */
+  display: block !important;
+  background-color: white !important; /* 确保背景不透明 */
+  border: 1px solid #c9c9c9 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  border-radius: 6px !important;
+  overflow: hidden !important; /* 隐藏圆角外的iframe内容 */
+
+  /* --- 字体 --- */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+
+  /* --- 重要的留白 --- */
+  /* 不要在这里定义 top, left, width, height! */
+  /* 这些属性由 content_script.js 动态计算和设置。 */
+}

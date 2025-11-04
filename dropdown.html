@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* --- 整体布局改动 --- */
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column; /* 让内容垂直排列 */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        /* --- 结果列表样式改动 --- */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            overflow-y: auto; /* 确保在内容超出时显示滚动条 */
+            flex-grow: 1;
+            /* 新增：添加一个最小高度，防止在没有内容时被过度压缩 */
+            min-height: 34px; 
+        }
+
+        li { 
+            padding: 8px 12px; 
+            cursor: pointer; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            border-bottom: 1px solid #f0f0f0; /* 给列表项之间增加细微分隔线 */
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        li:hover, li.selected { background-color: #f0f0f0; }
+
+        .key { font-weight: bold; }
+        .value { color: #555; margin-left: 8px; }
+        .no-results { padding: 8px 12px; color: #888; }
+
+        /* --- 新增：管理按钮的样式 --- */
+        #manage-button {
+            flex-shrink: 0; /* 防止按钮被压缩 */
+            padding: 10px 12px;
+            text-align: center;
+            background-color: #f7f7f7;
+            border-top: 1px solid #e0e0e0;
+            cursor: pointer;
+            color: #333;
+            font-weight: 500;
+        }
+        #manage-button:hover {
+            background-color: #e9e9e9;
+        }
+    </style>
+</head>
+<body>
+    <!-- 结果列表 -->
+    <ul id="results-list"></ul>
+    
+    <!-- 新增：管理按钮 -->
+    <div id="manage-button">管理智能填充信息</div>
+
+    <!-- 脚本（无变化） -->
+    <script src="lib/fuse.min.js"></script>
+    <script src="dropdown.js"></script>
+</body>
+</html>

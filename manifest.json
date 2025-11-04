@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "智能自动填充",
+  "version": "2.0",
+  "description": "点击输入框后，自动弹出匹配菜单，快速填充预设信息。",
+  "permissions": [
+    "storage"       // 只需要存储权限
+  ],
+  "options_page": "options.html", // 指定选项页面
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "css": ["content_script.css"] // (可选) 为注入的UI添加样式
+    }
+  ],
+  "web_accessible_resources": [ // 关键：允许网页访问扩展内的文件
+    {
+      "resources": ["dropdown.html"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_title": "管理信息",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

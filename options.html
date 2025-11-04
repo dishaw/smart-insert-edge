@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>管理信息</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        h1 { border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+        .container { display: flex; gap: 20px; }
+        .list-view, .form-view { flex: 1; }
+        #data-list { width: 100%; height: 300px; }
+        .button-group button { margin-right: 10px; }
+        input[type="text"] { width: 90%; padding: 8px; margin-bottom: 10px; }
+        label { display: block; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <h1>管理信息</h1>
+    <div class="container">
+        <div class="list-view">
+            <h2>现有条目</h2>
+            <select id="data-list" size="20"></select>
+            <div class="button-group">
+                <button id="edit-btn">修改选中</button>
+                <button id="delete-btn">删除选中</button>
+                <button id="export-btn">导出所有条目</button>
+                <button id="import-btn">导入条目</button>
+            </div>
+            <input type="file" id="import-file" accept="application/json" style="display:none">
+        </div>
+        <div class="form-view">
+            <h2 id="form-title">添加新条目</h2>
+            <label for="key-input">名称 (Key):</label>
+            <input type="text" id="key-input" placeholder="例如：公司邮箱">
+            <label for="value-input">对应值 (Value):</label>
+            <input type="text" id="value-input" placeholder="例如：contact@company.com">
+            <button id="save-btn">保存</button>
+            <button id="clear-btn">清空表单</button>
+        </div>
+    </div>
+    <script src="options.js"></script>
+</body>
+</html>

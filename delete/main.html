@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>智能插入</title>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: sans-serif; margin: 0; padding: 10px; background-color: #f9f9f9; }
+    .container { display: flex; flex-direction: column; height: 360px; }
+    #search-box, .data-input { width: 95%; padding: 8px; margin-bottom: 10px; }
+    #results { list-style: none; padding: 0; margin: 0; border: 1px solid #ccc; background: white; flex-grow: 1; overflow-y: auto; }
+    #results li { padding: 8px 12px; cursor: pointer; border-bottom: 1px solid #eee; }
+    #results li:hover, #results li.selected { background-color: #e0e0e0; }
+    .button-group { display: flex; gap: 10px; margin-top: 10px; }
+    button { flex-grow: 1; padding: 10px; border: none; background-color: #0078d4; color: white; cursor: pointer; }
+    button:hover { background-color: #005a9e; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container" id="search-view">
+    <input type="text" id="search-box" placeholder="搜索...">
+    <ul id="results"></ul>
+    <div class="button-group">
+      <button id="confirm-btn">确认插入</button>
+      <button id="manage-btn">管理数据</button>
+    </div>
+  </div>
+
+  <div class="container hidden" id="manage-view">
+    <select id="data-list" size="10" style="width: 100%;"></select>
+    <div class="button-group">
+      <button id="add-btn">添加</button>
+      <button id="edit-btn">修改</button>
+      <button id="delete-btn">删除</button>
+      <button id="back-btn">返回</button>
+    </div>
+  </div>
+
+  <!-- 引入库和我们自己的脚本 -->
+  <script src="lib/fuse.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
